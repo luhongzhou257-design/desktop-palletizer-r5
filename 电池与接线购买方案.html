@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><title>R5 机械臂电池与接线购买方案</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Microsoft YaHei";color:#183449;-webkit-print-color-adjust:exact}section{width:210mm;height:296mm;padding:14mm 15mm;position:relative;break-after:page}section:last-child{break-after:auto}header,footer{display:flex;justify-content:space-between;color:#146c68;font-weight:bold;letter-spacing:1px;border-bottom:2px solid #177970;padding-bottom:9px}footer{position:absolute;bottom:10mm;left:15mm;right:15mm;border:0;border-top:1px solid #bccfd1;padding:9px 0 0;font-size:12px}h1{font-size:31px;margin:18px 0 12px}h2{font-size:20px;margin:18px 0 8px;color:#105b5d}aside{padding:14px 17px;background:#e7f5f1;border-left:5px solid #187b71;font-size:16px}table{border-collapse:collapse;width:100%;font-size:14px}th{background:#203f54;color:white;text-align:left}td,th{padding:9px 10px;border-bottom:1px solid #d5dfe3}td:first-child{font-weight:bold;width:26%}tr:nth-child(odd) td{background:#f3f7f8}p{margin:10px 0}.warn{background:#fff1de;border-color:#d58025;font-size:14px;margin-top:16px}small{display:block;margin:10px 0;color:#405665}a,b{color:#106862}.map{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px;text-align:center;font-size:14px}.map div{background:#eff4f7;padding:10px 2px}.map .red{background:#fff0ea;color:#a12b24}.map .green{background:#e7f5f1;color:#106862}
+td,th{padding:6px 9px;line-height:1.48}aside{padding:10px 14px}h2{margin:14px 0 6px}h1{margin:12px 0 8px}.map div{padding:8px 2px}.warn{margin-top:10px}small{margin:7px 0}section{padding-top:12mm}</style><style>td,th{padding:6px 9px;line-height:1.45}h2{margin:12px 0 5px}.map div{padding:6px 2px}p{font-size:14px;margin:6px 0}aside{font-size:15px}</style>
+<section><header><span>桌面码垛机械臂　/　R5</span><span>短时演示　·　精简采购单</span></header>
+<h1>买一套电池、一块舵机分电板</h1>
+<aside><b>给店员看</b><br>我有三只 SG90 和 Arduino Uno。请配一套 4.8 V、约 1300 mAh 的镍氢电池和一块能直接插三只舵机的分电板。电池和板子要能直接对插，三路信号各自独立。各型杜邦线已备齐。</aside>
+<h2>01　优先只买这两样</h2>
+<table><tr><th>勾选</th><th>规格和验货要点</th></tr>
+<tr><td>□ 镍氢电池套装<br>1 套</td><td>4 节串联，标称 4.8 V，1000～1500 mAh，配匹配的镍氢充电器。选带短路保护或正极保险丝、可拔插输出线的成品。拔插头即可断电，省去独立开关。</td></tr>
+<tr><td>□ 舵机分电板<br>1 块</td><td>至少 3 路 2.54 mm 三针公排针，支持 4.8 V 外接直供。控制端须引出三路独立信号和 GND，公针或母座均可。带舵机插头去试配。三路共用一个信号的一分三线不能用。</td></tr></table>
+<small>请店员核对电池满电电压与舵机规格，并确认电池、主线、插头及分电板总路持续电流均可达 6 A，每路可达 2 A。这是采购估算，三轴电流和续航未实测。</small>
+<h2>02　用现有杜邦线接信号和共地</h2>
+<p>舵机插头按棕线对 GND（−）、红线对 V（＋）、橙线对 S。三轴共需现有杜邦线 4 根，信号各 1 根，共地 1 根。Uno 端均用公头。<br><b>分电板控制端是公针</b>　选母对公，母头套公针。　<b>控制端是母座</b>　选公对公。</p>
+<div class=map><div class=green>分电板信号 1</div><div class=green>底座 J1</div><div class=green>→　Uno D9</div>
+<div>分电板信号 2</div><div>升降 J2</div><div>→　Uno D10</div>
+<div class=green>分电板信号 3</div><div class=green>夹爪 J3</div><div class=green>→　Uno D11</div>
+<div>分电板 GND</div><div>共地</div><div>→　Uno GND</div></div>
+<h2>03　缺什么再补什么</h2>
+<p>
+<b>电池插头不匹配</b>　只补 1 根极性正确、额定电流足够的配对转接线。<br>
+<b>买不到分电板</b>　网搜“舵机分电板 外接供电 独立信号直通”。也可改用 2 个五孔并线端子和 3 根舵机公针转散线。正负极分开，负极另接 Uno GND，信号各自接 Uno。</p>
+<aside class=warn><b>先断电再接线。</b> 移除 Uno 5V 到面包板的红线，Uno 继续用电脑 USB 供电。电池直连分电板，舵机电流不经过 Uno、普通杜邦线或面包板。首次只接空载底座。拔掉电池插头才能切断舵机供电，充电前断开负载。</aside>
+<footer><span>已有配件优先复用　/　不另买开关、延长线或备用电源</span><span>R5　　01 / 01</span></footer></section>
+
+
